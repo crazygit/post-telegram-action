@@ -4,7 +4,7 @@ from typing import Dict
 
 import requests
 
-from post_telegram import logger
+from post_telegram import REQUEST_TIMEOUT, logger
 
 
 @dataclass(frozen=True)
@@ -71,5 +71,6 @@ def send_message(token: str, chat_id: str, message: dict) -> None:
             "parse_mode": "MarkdownV2",
             "disable_web_page_preview": True,
         },
+        timeout=REQUEST_TIMEOUT,
     )
     logger.info(response.text)

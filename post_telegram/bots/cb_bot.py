@@ -5,7 +5,7 @@ from typing import Tuple, List
 
 import requests
 
-from post_telegram import logger
+from post_telegram import REQUEST_TIMEOUT, logger
 from post_telegram.bots import TelegramBot
 from post_telegram.utils.message_helper import format_cell, escape_text, Message
 
@@ -24,6 +24,7 @@ def get_cb_info() -> Tuple[List, List]:
             "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
             "Accept-Language": "en-US,en;q=0.9,zh-CN;q=0.8,zh;q=0.7",
         },
+        timeout=REQUEST_TIMEOUT,
     )
     apply_cb = []
     listed_cb = []

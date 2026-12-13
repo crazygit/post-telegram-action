@@ -7,7 +7,7 @@ from typing import List
 import requests
 from requests.cookies import RequestsCookieJar
 
-from post_telegram import logger
+from post_telegram import REQUEST_TIMEOUT, logger
 from post_telegram.bots import TelegramBot
 from post_telegram.utils.message_helper import escape_text, Message
 
@@ -66,6 +66,7 @@ class FinanceBot(TelegramBot):
             params={"since_id": -1, "max_id": -1, "count": 10, "category": 6},
             headers=cls.requests_headers,
             cookies=cls.get_cookie(),
+            timeout=REQUEST_TIMEOUT,
         )
         news_list = []
         if response.status_code == 200:

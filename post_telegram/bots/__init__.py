@@ -4,7 +4,7 @@ from typing import List, Optional
 
 import requests
 
-from post_telegram import logger
+from post_telegram import REQUEST_TIMEOUT, logger
 from post_telegram.utils.message_helper import Message
 
 
@@ -26,6 +26,7 @@ class TelegramBot:
                 "parse_mode": parse_mode,
                 "disable_web_page_preview": disable_web_page_preview,
             },
+            timeout=REQUEST_TIMEOUT,
         )
         logger.info(response.text)
 

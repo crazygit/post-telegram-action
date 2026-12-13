@@ -5,7 +5,7 @@ from typing import List
 
 import requests
 
-from post_telegram import logger
+from post_telegram import REQUEST_TIMEOUT, logger
 from post_telegram.bots import TelegramBot
 from post_telegram.utils.message_helper import escape_text, Message
 
@@ -45,6 +45,7 @@ def get_news() -> List[DCNews]:
             "origin": "https://www.beekuaibao.com",
             "Accept": "application/json, text/javascript, */*; q=0.01",
         },
+        timeout=REQUEST_TIMEOUT,
     )
     news_list = []
     if response.status_code == 200:
